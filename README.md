@@ -13,6 +13,8 @@ A private starter pack of OpenBot skills and recommended core external skill pac
 | `acceptance-test-round` | After changes go live, walk the user through acceptance testing: confirm it is live, prepare test data and roles, write a step-by-step sheet, collect pass/fail, and sort feedback into bugs, tweaks and new requests. | [SKILL.md](./acceptance-test-round/SKILL.md) |
 | `first-principles` | Break down a task or requirement from first principles: question each requirement, delete before optimising, find the single bottleneck, and set the smallest next step. | [SKILL.md](./first-principles/SKILL.md) |
 | `daily-review-feedback-loop` | Daily review coach: recall first, then compare with evidence (chats, git), reflect, agree up to three improvements, and write a Notion-ready Markdown log. Also a mentor mode when stuck. | [SKILL.md](./daily-review-feedback-loop/SKILL.md) |
+| `skill-spector` | Security-scan a third-party skill after installing it, using NVIDIA's open-source [SkillSpector](https://github.com/nvidia/skillspector) offline (`--no-llm`); spot-check hits, review script behaviour, and let the user decide keep or remove. | [SKILL.md](./skill-spector/SKILL.md) |
+| `issue-backlog-sweep` | Check whether every issue related to a feature is really done: read all open and closed issues in full (not just titles), verify linked PRs are merged, and report status with evidence. | [SKILL.md](./issue-backlog-sweep/SKILL.md) |
 
 ## 2. Recommended External Core Skills (One-Command Install)
 
