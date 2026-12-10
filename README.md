@@ -1,17 +1,21 @@
-# gemini-web-image-gen
+# openbot-skills
 
-An OpenBot skill that generates images using your signed-in **Google Gemini** web subscription (`gemini.google.com`) via `openbot_browser`, saves the downloaded image to the `Shared` folder, and attaches it to the chat response.
+A private collection of reusable OpenBot skills for easy onboarding and setup.
 
-## How it works
+## Included Skills
 
-1. Checks for an existing `gemini.google.com` tab in `openbot_browser` (or opens one).
-2. Verifies you are signed in (uses `request_takeover` on first run so you can sign in once; the session stays open across turns).
-3. Submits your image prompt to Gemini Web and waits for generation to finish.
-4. Clicks the full-size download button, moves the image to your OpenBot `Shared` folder, and attaches it to the reply.
-5. Falls back to built-in `generate_image` only if Gemini Web is blocked or fails repeatedly.
+| Skill | Description | Path |
+| --- | --- | --- |
+| `gemini-web-image-gen` | Generate images using your signed-in Gemini Web subscription (`gemini.google.com`) via `openbot_browser`, save to `Shared`, and attach to chat. | [SKILL.md](./gemini-web-image-gen/SKILL.md) |
 
-## Installation for other OpenBot users
+## Quick Setup for New Users
 
-1. Clone or download `SKILL.md` into your OpenBot agent's skills directory (for example, `<AgentWorkspace>/.agents/skills/gemini-web-image-gen/SKILL.md`), or install it via OpenBot's local skill tools.
-2. Update the `Shared` folder path in `SKILL.md` if your OpenBot `Shared` folder is at a different path (for example, `C:\Users\<your-username>\OpenBot\Shared`).
-3. Ask your OpenBot agent to generate an image and sign in to `gemini.google.com` on the first run if prompted.
+1. **Clone this repository** (requires collaborator access):
+   ```bash
+   git clone https://github.com/DLHin/openbot-skills.git
+   ```
+2. **Copy the skills you want** into your OpenBot agent's skills folder:
+   - Workspace skills: `<AgentWorkspace>/.agents/skills/<skill-name>/SKILL.md`
+   - Or shared/user skills: `~/.agents/skills/<skill-name>/SKILL.md`
+3. **Check local paths**: If a skill references a Windows path such as `C:\Users\lochu\OpenBot\Shared`, update it to your own `Shared` folder path if needed.
+4. **Restart or ask your OpenBot agent** to use the skill (for example, ask it to generate an image; on first run it will open `gemini.google.com` and let you sign in once).
