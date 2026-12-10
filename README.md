@@ -7,6 +7,7 @@ A starter pack of OpenBot skills and recommended core external skill packs so ne
 | Skill | Description | Path |
 | --- | --- | --- |
 | `gemini-web-image-gen` | Generate images using your signed-in Gemini Web subscription (`gemini.google.com`) via `openbot_browser`, save to your OpenBot `Shared` folder, and attach to chat. | [SKILL.md](./gemini-web-image-gen/SKILL.md) |
+| `gemini-web-video-gen` | Generate videos using your signed-in Gemini Web (Veo) session (`gemini.google.com`) via `openbot_browser`, save to your OpenBot `Shared` folder, and attach to chat. | [SKILL.md](./gemini-web-video-gen/SKILL.md) |
 | `pdf-size-reduction` | Reduce scanned PDFs or photos to a strict file-size limit while preserving page dimensions and image order. | [SKILL.md](./pdf-size-reduction/SKILL.md) |
 | `branch-and-worktree-cleanup` | Safely verify and clean up merged Git branches and worktrees without risking unmerged commits or untracked work. | [SKILL.md](./branch-and-worktree-cleanup/SKILL.md) |
 | `team` | Spin up a standard OpenBot dev team for a new repo in one go (CTO, Frontend Dev, Backend Dev, Branch Manager, Code Review, optional QA and Prod Tester), with a shared branch/worktree protocol and registry. Replace `<SHARED>` with your own OpenBot `Shared` folder. | [SKILL.md](./team/SKILL.md) |
