@@ -1,12 +1,12 @@
 # openbot-skills
 
-A private starter pack of OpenBot skills and recommended core external skill packs so new users can get up and running quickly with ~80%+ of the same workflow.
+A starter pack of OpenBot skills and recommended core external skill packs so new users can get up and running quickly.
 
 ## 1. Included Skills (in this repo)
 
 | Skill | Description | Path |
 | --- | --- | --- |
-| `gemini-web-image-gen` | Generate images using your signed-in Gemini Web subscription (`gemini.google.com`) via `openbot_browser`, save to `Shared`, and attach to chat. | [SKILL.md](./gemini-web-image-gen/SKILL.md) |
+| `gemini-web-image-gen` | Generate images using your signed-in Gemini Web subscription (`gemini.google.com`) via `openbot_browser`, save to your OpenBot `Shared` folder, and attach to chat. | [SKILL.md](./gemini-web-image-gen/SKILL.md) |
 | `pdf-size-reduction` | Reduce scanned PDFs or photos to a strict file-size limit while preserving page dimensions and image order. | [SKILL.md](./pdf-size-reduction/SKILL.md) |
 | `branch-and-worktree-cleanup` | Safely verify and clean up merged Git branches and worktrees without risking unmerged commits or untracked work. | [SKILL.md](./branch-and-worktree-cleanup/SKILL.md) |
 
@@ -25,7 +25,7 @@ Install these public skill packs alongside this repo to cover planning, research
 
 ## 3. Quick Setup for New Users
 
-1. **Clone this repository** (requires collaborator access):
+1. **Clone this repository**:
    ```bash
    git clone https://github.com/DLHin/openbot-skills.git
    ```
@@ -33,5 +33,8 @@ Install these public skill packs alongside this repo to cover planning, research
    - Agent workspace skills: `<AgentWorkspace>/.agents/skills/<skill-name>/SKILL.md`
    - Or user-wide skills: `~/.agents/skills/<skill-name>/SKILL.md`
 3. **Install the external core packs** using the `npx skills` commands in Section 2.
-4. **Update local paths if needed**: In `gemini-web-image-gen/SKILL.md`, update `C:\Users\lochu\OpenBot\Shared` to your own OpenBot `Shared` folder path if your Windows username differs.
-5. **First run**: Ask your OpenBot agent to generate an image; it will open `gemini.google.com` and let you sign in once.
+4. **First run**: Ask your OpenBot agent to generate an image; it will open `gemini.google.com` and let you sign in once.
+
+## License
+
+MIT — see [LICENSE](./LICENSE).

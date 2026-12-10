@@ -6,7 +6,7 @@ example-prompt: 幫我生成一張極簡風格嘅咖啡店海報圖片
 
 # Gemini Web Image Generation
 
-Generate images through the user's signed-in Gemini web session (`gemini.google.com`) using `openbot_browser`, save the output to `C:\Users\lochu\OpenBot\Shared`, and attach the result for the user.
+Generate images through the user's signed-in Gemini web session (`gemini.google.com`) using `openbot_browser`, save the output to your OpenBot `Shared` folder (for example `<OpenBotSharedDir>`, typically `~/OpenBot/Shared` or `%USERPROFILE%\OpenBot\Shared`), and attach the result for the user.
 
 ## Priority
 
@@ -33,7 +33,7 @@ Generate images through the user's signed-in Gemini web session (`gemini.google.
    - Click the image's download button in the Gemini UI to save the image.
 
 5. **Move to Shared and verify**
-   - Locate the newly downloaded image file and move or copy it to `C:\Users\lochu\OpenBot\Shared\` with a clear, descriptive filename (for example, `gemini-<topic>-YYYYMMDD-HHMMSS.png`), unless the user specified another path.
+   - Locate the newly downloaded image file and move or copy it to your OpenBot `Shared` folder (`<OpenBotSharedDir>`) with a clear, descriptive filename (for example, `gemini-<topic>-YYYYMMDD-HHMMSS.png`), unless the user specified another path.
    - Verify the destination file exists and is non-empty.
    - Call `openbot.attach_files_to_response` with the final file path when replying to the user.
 
