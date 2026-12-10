@@ -9,6 +9,10 @@ A private starter pack of OpenBot skills and recommended core external skill pac
 | `gemini-web-image-gen` | Generate images using your signed-in Gemini Web subscription (`gemini.google.com`) via `openbot_browser`, save to `Shared`, and attach to chat. | [SKILL.md](./gemini-web-image-gen/SKILL.md) |
 | `pdf-size-reduction` | Reduce scanned PDFs or photos to a strict file-size limit while preserving page dimensions and image order. | [SKILL.md](./pdf-size-reduction/SKILL.md) |
 | `branch-and-worktree-cleanup` | Safely verify and clean up merged Git branches and worktrees without risking unmerged commits or untracked work. | [SKILL.md](./branch-and-worktree-cleanup/SKILL.md) |
+| `team` | Spin up a standard OpenBot dev team for a new repo in one go (CTO, Frontend Dev, Backend Dev, Branch Manager, Code Review, optional QA and Prod Tester), with a shared branch/worktree protocol and registry. Replace `<SHARED>` with your own OpenBot `Shared` folder. | [SKILL.md](./team/SKILL.md) |
+| `acceptance-test-round` | After changes go live, walk the user through acceptance testing: confirm it is live, prepare test data and roles, write a step-by-step sheet, collect pass/fail, and sort feedback into bugs, tweaks and new requests. | [SKILL.md](./acceptance-test-round/SKILL.md) |
+| `first-principles` | Break down a task or requirement from first principles: question each requirement, delete before optimising, find the single bottleneck, and set the smallest next step. | [SKILL.md](./first-principles/SKILL.md) |
+| `daily-review-feedback-loop` | Daily review coach: recall first, then compare with evidence (chats, git), reflect, agree up to three improvements, and write a Notion-ready Markdown log. Also a mentor mode when stuck. | [SKILL.md](./daily-review-feedback-loop/SKILL.md) |
 
 ## 2. Recommended External Core Skills (One-Command Install)
 
