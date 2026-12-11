@@ -30,6 +30,22 @@ Install these public skill packs alongside this repo to cover planning, research
   ```bash
   npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-frontend"
   ```
+- **Master UI components (`master-co/ui`)** — `master-ui` teaches an agent to build interfaces with [Master UI](https://ui.master.co): native HTML plus CSS classes such as `btn btn-primary`, no React/Vue/Svelte bindings package, and copy-in source (`npx master-ui add <name>`) for stateful patterns. Install the skill from the source repo:
+  ```bash
+  npx skills add master-co/ui --skill master-ui
+  ```
+  For a full project setup, give your agent the official installation guide ([ui.master.co/guide/installation.md](https://ui.master.co/guide/installation.md)) and let it ask you the setup choices (stylesheet route, import scope, agent setup, existing components, icons) before it edits anything.
+
+  **When to use it, and when not:**
+
+  | Situation | Use Master UI? |
+  | --- | --- |
+  | New or personal project with no design system yet | ✓ Good fit: themeable, light/dark via `light-dark()`, small CSS |
+  | Existing app with its own brand stylesheet or design tokens | — Skip: class names such as `.btn`, `.card`, `.chip`, `.field`, `.switch` can clash, and unlayered app CSS overrides the library, so styles mix unpredictably |
+  | App using Tailwind CSS v4 or styled-components | — Not documented as compatible; test on a branch first |
+  | App with its own light/dark toggle | — Integration not documented; precompiled route supports `data-theme` only |
+
+  Tips if you adopt it: pin an exact version (`--save-exact`), because minor releases can change how components look; try it on one small app on a branch first; prefer the precompiled route (`@master/ui/standalone.css`) for a low-risk trial, since the source route also needs Master CSS 2.1.9+ and its Vite or Next.js build plugin.
 
 ## 3. Quick Setup for New Users
 
