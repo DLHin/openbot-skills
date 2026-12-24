@@ -1,10 +1,18 @@
 ---
 name: branch-and-worktree-cleanup
-description: 清理 git 分支與 worktree：逐項核實是否已併入 main、有無未提交檔案或獨有提交，安全者直接刪除，只有含獨有內容時才回報使用者。適用於使用者要求清理舊分支、worktree 或同步本機 main 的任務。
+description: 清理 git 分支與 worktree：PR 合併（包括併入 preview）後同日主動清理，逐項核實 PR 已合併、commit
+  一致、無未提交改動、無程序使用，安全者直接刪除並記入註冊表；同事的分支及已關閉但未合併的分支先問使用者。適用於 PR 合併後的例行清理、向 Branch
+  Manager 派清理工作，或使用者要求清理舊分支、worktree、同步本機 main 的任務。
 ---
 
 ## 目標
-清理已完成的分支與 worktree，只保留 `main` 及使用者明確要求保留的項目。安全項目直接刪除，不逐項詢問。只有含獨有提交或重要未追蹤檔案時，才回報使用者決定。完成後只報告最終狀態。
+清理已完成的分支與 worktree，只保留 `main`、長期整合分支（例如 `preview`）、仍在使用的項目及使用者明確要求保留的項目。安全項目直接刪除，不逐項詢問。只有含獨有提交或重要未追蹤檔案、屬於同事，或 PR 已關閉但未合併時，才回報使用者決定。完成後只報告最終狀態。
+
+## 何時清理
+- PR 合併之後（包括併入 `preview`）同日清理，不等別人提出，也不再問使用者。保持 worktree 與分支乾淨是 Branch Manager 的職責。
+- 只有使用者可以批准暫停清理。見到「不要刪分支或 worktree」之類的規則時，先查出處；如果不是使用者的指示，就不當作有效的暫停。
+- 每個專案都要有人負責清理。沒有 Branch Manager 的專案，指派一個現有的 Branch Manager 一併處理；沒有定期檢查的專案，安排每日清理，否則沒有人提出就不會執行。
+- 向其他 agent 轉達使用者指示時照原文，不自行加限制。原因：把「不刪資料」擴寫成「不刪資料或分支」，會令所有下游停止清理，積下大量 worktree。
 
 ## 步驟
 
@@ -13,30 +21,39 @@ description: 清理 git 分支與 worktree：逐項核實是否已併入 main、
    - 執行 `git worktree list`、`git branch --list`、`git ls-remote --heads origin` 記錄現況。
    - 原因：後續判斷要以最新遠端為準，否則可能誤判分支已存在或已刪除。
 
-2. **逐個分支判斷是否已併入 main**
-   - 用 `git merge-base --is-ancestor <分支> origin/main` 判斷是否已併入。以 `origin/main` 為準，不用本機 `main`。
+2. **逐個分支判斷是否已合併**
+   - 用 `gh pr list --head <分支> --state all --json number,state,baseRefName,headRefOid,author` 查 PR。`state` 為 `MERGED` 才算已合併，併入 `main` 或 `preview` 都算。
+   - 核對本機最尾 commit（`git rev-parse <分支>`）和遠端最尾 commit（`git ls-remote --heads origin <分支>`）都等於 PR 的 `headRefOid`；只存在一邊的，核對存在的那邊。不一致即代表合併後仍有新提交，不要刪除。
+   - 沒有 PR 的分支，用 `git merge-base --is-ancestor <分支> origin/main` 判斷是否已併入。以 `origin/main` 為準，不用本機 `main`。
    - 原因：本機 `main` 常落後遠端，用它判斷會把已併入的分支誤判為未併入。
+   - 確認沒有仍然開啟的 PR 使用該分支，包括以它為 base 的疊加 PR（`gh pr list --base <分支> --state open`）。
+   - 同事開的分支，即使已合併，也先問使用者。PR 已關閉但未合併的分支，同樣先問使用者。
 
 3. **檢查獨有提交**
    - 用 `git log --oneline origin/main..<分支>` 查看分支有冇 `origin/main` 未包含的提交。輸出為空即表示沒有獨有提交。
-   - 若有獨有提交，先閱讀標題與內容，判斷是否已被 `main` 以其他形式取代，再決定。如果不能確定是否取代，就回報使用者，不要刪除。
+   - 若 PR 已合併且最尾 commit 等於 PR head，仍列出的提交是 squash 合併或只併入 `preview` 所致，不當作獨有提交。
+   - 其他情況若有獨有提交，先閱讀標題與內容，判斷是否已被 `main` 以其他形式取代，再決定。如果不能確定是否取代，就回報使用者，不要刪除。
 
-4. **檢查每個 worktree 的未提交內容**
+4. **檢查每個 worktree 的未提交內容及使用情況**
    - 進入 worktree 目錄執行 `git status --porcelain`，輸出為空即乾淨。
+   - 有已追蹤檔案的未提交改動時，不要刪除，回報使用者。
    - 有未追蹤檔案時，判斷其性質：
      - 快取、暫存（例如 CLI 快取、`.temp` 目錄）：可以隨 worktree 刪除。
      - 含密鑰或個人設定的檔案（例如 `.env.local`）：刪除前確認它不會被推上 GitHub，亦不要複製到共享位置。密鑰應以既有的密碼管理位置為準。
      - 含程式成果或文件、且沒有其他副本的檔案：回報使用者。
    - 原因：未追蹤檔案不會出現在 git log 中，最容易被遺漏。
+   - 確認沒有程序正在使用該 worktree（例如用 `lsof +D <路徑>` 檢查），也沒有其他 agent 仍在該處工作。使用中的保留；確定是已完成工作遺留的 dev server，可先停止再清理。
 
 5. **刪除安全項目**
+   - 每個項目刪除之前重新核對一次第 2 至 4 步的條件，因為狀態可能在盤點後改變。
+   - 先把分支名稱、PR 編號和最尾 commit 記入該專案的 worktree 註冊表，沒有就新開一份，以便日後還原。
    - 移除 worktree：`git worktree remove <路徑>`；若有可以安全丟棄的未追蹤檔案而 git 拒絕移除，確認後使用 `--force`。
    - 刪除遠端分支：`git push origin --delete <分支>`。
-   - 刪除本機分支：先試 `git branch -d <分支>`。如果因本機 `main` 落後而被拒絕，而第 2、3 步已確認該分支已併入 `origin/main` 且無獨有提交，就改用 `git branch -D <分支>`。
-   - 原因：`-d` 以本機 `HEAD` 判斷是否併入，本機 `main` 落後時會誤拒絕。
+   - 刪除本機分支：先試 `git branch -d <分支>`。如果被拒絕，而第 2、3 步已確認該分支已合併且無獨有提交，就改用 `git branch -D <分支>`。
+   - 原因：`-d` 不以 PR 狀態判斷是否併入，本機 `main` 落後或 squash 合併時會誤拒絕。
 
 6. **處理 detached worktree**
-   - detached HEAD 的 worktree 若其 commit 已是 `origin/main` 的祖先，且無未提交內容，可直接移除。
+   - detached HEAD 的 worktree 若其 commit 已是 `origin/main` 的祖先，且無未提交內容、無人使用，可直接移除。位於其他 agent 工作區的，先問該 agent。
 
 7. **同步本機 main（如需要）**
    - 確認工作區乾淨（`git status` 為空）且本機 `main` 是 `origin/main` 的祖先後，執行 `git merge --ff-only origin/main`。
@@ -46,16 +63,19 @@ description: 清理 git 分支與 worktree：逐項核實是否已併入 main、
 8. **最終核實**
    - 再次執行 `git ls-remote --heads origin`、`git branch --list`、`git worktree list`，確認只剩預期保留的項目。
    - 確認 `main` 本機與遠端一致，正式部署或 `main` 未被改動。
+   - 確認每個已刪分支的 commit 都已在註冊表。
+   - 清理由其他 agent 執行時，自己再執行一次以上查詢，核實後才向使用者報數字。
 
 ## 決策規則
-- 已併入 `origin/main`、無獨有提交、無重要未追蹤檔案：直接刪除，不問使用者。
-- 有未併入的獨有提交，或有重要未追蹤檔案：不刪除，回報使用者決定。
+- PR 已合併（或已併入 `origin/main`）、本機與遠端最尾 commit 等於 PR head、無獨有提交、無未提交改動或重要未追蹤檔案、無程序使用：直接刪除，不問使用者。
+- 有未併入的獨有提交、未提交改動或重要未追蹤檔案：不刪除，回報使用者決定。
+- 同事的分支，或 PR 已關閉但未合併的分支：先問使用者，附上內容簡述和建議；獲批准後先記錄 commit 再刪除。
 - 使用者已明確表示「直接刪除」或「只在乎最終結果」時：對安全項目不再中途詢問，只在最後報告結果。
-- 絕不刪除 `main`，除非使用者明確要求。
+- 絕不刪除 `main` 或長期整合分支（例如 `preview`），除非使用者明確要求。
 
 ## 回報格式
 只報告最終狀態，包括：
-- 已刪除的遠端分支、本機分支、worktree。
+- 已刪除的遠端分支、本機分支、worktree；涉及多個專案時，用表格按專案列出數目。
 - 保留的項目及保留原因（只限需要使用者決定的項目）。
 - 本機 `main` 與遠端是否一致。
 - 不要列出過程中的失敗嘗試，也不要重複已完成的中間狀態。
