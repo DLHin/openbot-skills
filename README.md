@@ -46,6 +46,13 @@ Install these public skill packs alongside this repo to cover planning, research
   | App with its own light/dark toggle | — Integration not documented; precompiled route supports `data-theme` only |
 
   Tips if you adopt it: pin an exact version (`--save-exact`), because minor releases can change how components look; try it on one small app on a branch first; prefer the precompiled route (`@master/ui/standalone.css`) for a low-risk trial, since the source route also needs Master CSS 2.1.9+ and its Vite or Next.js build plugin.
+- **Prompt loosening (`tyjerryhsu1011-droid/loosen`)** — `loosen`, by OKB-Hsu (MIT), rewrites an over-specified prompt into two versions, then stops without running the task: **A** (loosened: goal, context and minimum limits only) and **B** (divergent: asks for 2–3 different directions first). Install the skill from the source repo:
+  ```bash
+  npx skills add tyjerryhsu1011-droid/loosen --skill loosen
+  ```
+  Usage: type `/loosen` followed by your draft, pick A or B, add back any hard limits it removed (required tech stack, permissions, compliance, deadlines), then send it to your agent.
+
+  Notes: use it on one-off prompts, not on standing agent rules, because it can strip safety limits. It replies in Traditional Chinese by default. It was written for Antigravity, and `/boost` and `/swarm`, which it mentions, are not included. We scanned commit `3953f5b` (text only, low risk); scan again if the source has changed.
 
 ## 3. Quick Setup for New Users
 
