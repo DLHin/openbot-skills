@@ -17,6 +17,7 @@ A starter pack of OpenBot skills and recommended core external skill packs so ne
 | `skill-spector` | Security-scan a third-party skill after installing it, using NVIDIA's open-source [SkillSpector](https://github.com/nvidia/skillspector) offline (`--no-llm`); spot-check hits, review script behaviour, and let the user decide keep or remove. | [SKILL.md](./skill-spector/SKILL.md) |
 | `issue-backlog-sweep` | Check whether every issue related to a feature is really done: read all open and closed issues in full (not just titles), verify linked PRs are merged, and report status with evidence. | [SKILL.md](./issue-backlog-sweep/SKILL.md) |
 | `openbot-file-attachments` | Before attaching a file to an OpenBot message, make sure it sits inside the agent's workspace or the OpenBot `Shared` folder; otherwise copy it there first, to avoid ENOENT errors. | [SKILL.md](./openbot-file-attachments/SKILL.md) |
+| `voice-note-transcription-on-mac` | Turn voice messages (WhatsApp and similar) into text. **If you have Gemini, use Gemini first:** Gemini models can listen to voice messages directly, so no separate speech-to-text (STT) model is needed. Without Gemini, or when audio must stay on the device, it transcribes offline on the Mac with a local Whisper model. | [SKILL.md](./voice-note-transcription-on-mac/SKILL.md) |
 
 ## 2. Recommended External Core Skills (One-Command Install)
 
